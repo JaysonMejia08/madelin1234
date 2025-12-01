@@ -1,0 +1,149 @@
+/* Estilos Generales */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f7e6f7; /* Fondo suave y romántico */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Oculta barras de desplazamiento no deseadas por las burbujas */
+}
+
+/* --- Login --- */
+.login-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #e91e63; /* Rosa fuerte */
+    margin-bottom: 20px;
+}
+
+#loginForm label, #loginForm input, #loginForm button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#loginForm input {
+    padding: 10px;
+    border: 1px solid #ffccd8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#loginForm button {
+    background-color: #ff69b4; /* Rosa Caliente */
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.error-message {
+    color: red;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* --- Contenido Secreto --- */
+.hidden {
+    display: none;
+}
+
+.content-container {
+    text-align: center;
+    color: #4a148c; /* Morado oscuro */
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+}
+
+.content-container h1 {
+    color: #e91e63;
+    animation: pulse 1.5s infinite; /* Animación de pulsación */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.madelin-photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%; /* Foto redonda */
+    object-fit: cover;
+    border: 5px solid #ff69b4;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+}
+
+.message-box {
+    background-color: #fff0f5;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #ffc0cb;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Girasol --- */
+.sunflower {
+    font-size: 80px;
+    margin: 30px auto;
+    animation: spinGrow 5s ease-out forwards; /* Animación de aparición */
+}
+
+@keyframes spinGrow {
+    0% { transform: rotate(0deg) scale(0); opacity: 0; }
+    100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+/* --- Animación de Corazones/Burbujas (Detalles para los corazones) --- */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    transform: rotate(-45deg);
+    z-index: 1;
+    animation: flyUp 10s linear infinite;
+    opacity: 0;
+}
+
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 10px;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0.8; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
